@@ -5,13 +5,13 @@
 | Angabe | Inhalt |
 |---|---|
 | Projekttitel | GameNight-Generator |
-| Verfasser/in | Noah Büchler,  |
+| Verfasser/in | Noah Büchler, BIS25b  |
 | GitHub-Repository | https://github.com/buechno1/GameNight |
 | Aktuelle App | https://gamenight-pt.netlify.app/ |
 | Getestete Version | https://gamenight-pt.netlify.app/ (Commit [8df90da](https://github.com/buechno1/GameNight/commit/8df90dac4c0b4ee83dc250fbc9e82de25d130ad1)) |
 | Testzugänge | Registrierung in der App frei möglich (Rolle «Mitglied»). Admin-Testkonto: wird bei der Abgabe auf Moodle mitgeteilt. |
-| Figma / Referenz-Mockup | _[Direkter Link – folgt]_ |
-| Weitere Artefakte | [User Journey Map (Bild)](docs/user-journey-map.png), [Skizze vor den Kommentaren](docs/crazy8s-flow-vorher.jpg), [Skizze nach den Kommentaren](docs/skizze-nachher.jpg) |
+| Figma / Referenz-Mockup | [Klickbarer Prototyp (Figma)](https://www.figma.com/proto/JeLStcsRg6aNcmxh1Jcre7/GameNight?node-id=4-508&starting-point-node-id=4%3A508) |
+| Weitere Artefakte | [User Journey Map (Bild)](docs/user-journey-map.png), [Skizze vor den Kommentaren](docs/crazy8s-flow-vorher.jpg), [Skizze nach den Kommentaren](docs/skizze-nachher.jpg), Mockup-Screenshots: [Anmelden](docs/mockup-1-login.png), [Spielsuche](docs/mockup-2-spiele.png), [Zufallsvorschlag](docs/mockup-3-vorschlag.png), [Historie](docs/mockup-4-historie.png) |
 
 ## Inhaltsverzeichnis
 
@@ -136,7 +136,33 @@ Die Durchführung erfolgte phasenbasiert (Understand & Define, Sketch, Decide, P
 
 - **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge).
 
-  _[Screenshots mit kurzen Beschreibungen – folgen mit dem Mockup]_
+  Das Mockup wurde in Figma erstellt und ist klickbar. Es zeigt die wichtigsten Seiten der App und diente als Vorlage für die Umsetzung. Die fertige App sieht anders aus und hat mehr Funktionen (siehe [3.4](#34-prototype)).
+
+  **Abbildung 3: Anmelden**
+
+  ![Mockup – Anmelden](docs/mockup-1-login.png)
+
+  Anmeldung mit E-Mail und Passwort. Von hier kommt man auch zur Registrierung.
+
+  **Abbildung 4: Spielsuche**
+
+  ![Mockup – Spielsuche](docs/mockup-2-spiele.png)
+
+  Startseite nach der Anmeldung. Links wählt man Personen, Dauer und Kategorie, rechts erscheinen die passenden Spiele. Mit «Spiel würfeln» schlägt die App ein zufälliges Spiel vor.
+
+  **Abbildung 5: Zufallsvorschlag**
+
+  ![Mockup – Zufallsvorschlag](docs/mockup-3-vorschlag.png)
+
+  Der Vorschlag wird oben angezeigt und das Spiel in der Liste markiert.
+
+  **Abbildung 6: Historie**
+
+  ![Mockup – Historie](docs/mockup-4-historie.png)
+
+  Übersicht der vergangenen Spieleabende mit Gewinner und Bewertungen. Oben stehen einige Kennzahlen, z. B. wer am häufigsten gewonnen hat.
+
+  Im Mockup noch nicht enthalten sind die Spiel-Detailseite mit Anleitung und das Eintragen neuer Spiele. Beides wurde in der App umgesetzt.
 
 ### 3.4 Prototype
 
@@ -175,7 +201,7 @@ Die Durchführung erfolgte phasenbasiert (Understand & Define, Sketch, Decide, P
 #### 3.4.2. Umsetzung (Technik)
 
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes), JavaScript. Zusätzlich: Bootstrap 5 (UI), MongoDB Atlas mit dem offiziellen `mongodb`-Treiber (Datenbank), `adapter-netlify` (Deployment auf Netlify).
-- **Tooling:** Visual Studio Code, Git und GitHub, MongoDB Compass (Dateneinsicht), Netlify (Hosting). Der Einsatz von KI wird im Kapitel [KI-Deklaration](#6-ki-deklaration) beschrieben.
+- **Tooling:** Visual Studio Code, Git und GitHub, MongoDB Compass (Dateneinsicht), Netlify (Hosting). Der Einsatz von KI wird im Kapitel [KI-Deklaration](#5-ki-deklaration) beschrieben.
 - **Vorgehen bei der Implementierung:**
   1. Projekt mit `sv create` aufgesetzt (ohne Drizzle/Better Auth, da MongoDB statt SQL verwendet wird), GitHub-Repository und Netlify-Deployment eingerichtet.
   2. MongoDB-Atlas-Datenbank erstellt, Verbindung über `DB_URI` (`.env`) getestet.
@@ -183,7 +209,7 @@ Die Durchführung erfolgte phasenbasiert (Understand & Define, Sketch, Decide, P
   4. Rückmeldungen aus dem Testen (z. B. schlecht lesbare Texte, fehlende Bilder, zu kurze Anleitungen, Aufzählungszeichen beim Spielende, «2–2») wurden iterativ eingearbeitet.
   5. Beispieldaten (42 Spiele) über ein Seed-Skript eingespielt, damit die App getestet werden kann.
 
-  Für Details zum Zusammenspiel von eigener Arbeit und KI siehe Kapitel [6](#6-ki-deklaration).
+  Für Details zum Zusammenspiel von eigener Arbeit und KI siehe Kapitel [5](#5-ki-deklaration).
 - **Struktur & Komponenten:** Die App besteht aus fünf Seiten, einer gemeinsamen Hilfsbibliothek und einem Skript für die Beispieldaten.
 
   | Datei / Ordner | Aufgabe |
@@ -236,7 +262,7 @@ Die Durchführung erfolgte phasenbasiert (Understand & Define, Sketch, Decide, P
 
 ## 4. Erweiterungen
 
-> Entwurf: Die folgenden Einträge sind Vorschläge, welche Teile über den Mindestumfang hinausgehen könnten. Screenshots und Codeverweise sind noch zu ergänzen, bei Nichtgebrauch einfach löschen.
+Codeverweise beziehen sich auf den Hauptzweig des [Repositories](https://github.com/buechno1/GameNight). Die Zeilennummern gelten für den Stand dieser Dokumentation.
 
 ### 4.1 Software-Erweiterungen
 
@@ -244,30 +270,131 @@ Die Durchführung erfolgte phasenbasiert (Understand & Define, Sketch, Decide, P
 
 - **Beschreibung & Nutzen:** Registrierung, Anmeldung und Abmeldung mit Rollen (Gast, Mitglied, Admin). Schützt die Spielesammlung vor unbefugten Änderungen und trennt persönliche Einträge von der Suche.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt Daten erfassen und bearbeiten. Ein eigenes Rollen- und Sitzungssystem mit gehashten Passwörtern geht darüber hinaus.
-- **Umsetzung:** `src/hooks.server.js`, `src/lib/server/auth.js`, `src/routes/login/`, `src/routes/register/`, `src/routes/logout/`. Berechtigungsprüfung in den Actions von `src/routes/+page.server.js` und `src/routes/historie/+page.server.js`.
-- **Nachweise:** _[Screenshots: Registrierung, Anmeldung, Admin-Ansicht vs. Gast-Ansicht; Codeverweise mit Links ergänzen]_
+- **Umsetzung:** Die Passwörter werden nie im Klartext gespeichert, sondern mit scrypt und Salt gehasht. Nach der Anmeldung erhält der Browser ein zufälliges Sitzungs-Token als `httpOnly`-Cookie. Bei jeder Anfrage liest der Server das Token, sucht die Sitzung in MongoDB und lädt den Benutzer samt aktueller Rolle. Alle Schreibaktionen prüfen die Rolle serverseitig, die ausgeblendeten Schaltflächen sind nur eine Ergänzung. Neue Konten erhalten immer die Rolle «Mitglied». Die Rolle «Admin» wird direkt in der Datenbank vergeben.
+- **Nachweise:**
+
+  Codestellen:
+  - Sitzung und Benutzer pro Anfrage laden: [`src/hooks.server.js`, Funktion `handle`](https://github.com/buechno1/GameNight/blob/main/src/hooks.server.js#L9-L31)
+  - Passwort-Hash, Passwort prüfen, Sitzung anlegen: [`src/lib/server/auth.js`](https://github.com/buechno1/GameNight/blob/main/src/lib/server/auth.js#L9-L44)
+  - Registrierung mit eindeutigem Benutzernamen und Rolle `member`: [`src/routes/register/+page.server.js`](https://github.com/buechno1/GameNight/blob/main/src/routes/register/+page.server.js#L9-L46)
+  - Anmeldung: [`src/routes/login/+page.server.js`](https://github.com/buechno1/GameNight/blob/main/src/routes/login/+page.server.js#L10-L26)
+  - Abmeldung: [`src/routes/logout/+server.js`](https://github.com/buechno1/GameNight/blob/main/src/routes/logout/+server.js#L4-L9)
+  - Admin-Prüfung für Hinzufügen, Ändern, Löschen von Spielen: [`src/routes/+page.server.js`, `isAdmin` und Actions](https://github.com/buechno1/GameNight/blob/main/src/routes/+page.server.js#L47-L127)
+  - Admin-Prüfung für Historie-Einträge löschen: [`src/routes/historie/+page.server.js`, Action `deleteRound`](https://github.com/buechno1/GameNight/blob/main/src/routes/historie/+page.server.js#L44-L57)
+  - Nur Mitglieder dürfen Runden speichern: [`src/routes/spiel/[id]/+page.server.js`, Action `finish`](https://github.com/buechno1/GameNight/blob/main/src/routes/spiel/%5Bid%5D/+page.server.js#L58-L88)
+
+  Screenshots:
+
+  ![Registrierung](docs/erweiterung-1-registrierung.png)
+
+  Registrierung mit Passwortstärke-Anzeige und Prüfung, ob beide Passwörter übereinstimmen. Neue Konten erhalten die Rolle «Mitglied».
+
+  **Gast (nicht angemeldet):**
+
+  ![Spielsuche als Gast](docs/erweiterung-1-gast.png)
+
+  Als Gast kann man Spiele suchen und filtern. Oben steht «Gast-Ansicht», und ein Hinweis fordert zur Anmeldung auf, um Ergebnisse und Notizen zu speichern. Es gibt keine Schaltflächen zum Ändern von Spielen.
+
+  ![Historie für Gäste gesperrt](docs/erweiterung-1-gast_2.png)
+
+  Ruft ein Gast die Historie auf, wird er zur Anmeldung weitergeleitet («Bitte melde dich an, um diese Seite zu sehen.»).
+
+  ![Ergebnis speichern als Gast](docs/erweiterung-1-gast_3.png)
+
+  Auch beim Beenden eines Spiels kann ein Gast nichts speichern. Statt des Formulars erscheint der Hinweis «Um Gewinner, Bewertung und Notiz zu speichern, brauchst du ein Konto.» mit den Schaltflächen «Anmelden», «Registrieren» und «Zurück». Der Server lehnt das Speichern ohne Konto zusätzlich ab (Action `finish`).
+
+  **Admin:**
+
+  ![Spielsuche als Admin](docs/erweiterung-1-admin.png)
+
+  Als Admin steht oben rechts der Benutzername mit der Rolle. Zusätzlich erscheint die Schaltfläche «Spiel hinzufügen».
+
+  ![Spielkarten mit Bearbeiten und Löschen](docs/erweiterung-1-admin_2.png)
+
+  Jede Spielkarte hat für Admins die Schaltflächen «Bearbeiten» und «Löschen».
+
+  ![Spiel bearbeiten](docs/erweiterung-1-admin_3.png)
+
+  Das Formular zum Bearbeiten eines Spiels (Titel, Spieler, Dauer, Genre, Bild, Beschreibung, Anleitung).
+
+  ![Historie als Admin](docs/erweiterung-1-admin_4.png)
+
+  In der Historie sieht ein Admin bei jedem Eintrag eine Schaltfläche zum Löschen.
 - **Bezug zur Evaluation:** Nein. Abgeleitet aus dem Kommentar zur Skizze (fehlende Anmeldung und Rollenvergabe).
 
 #### 4.1.2 Historie & Gewinner-Statistik
 
 - **Beschreibung & Nutzen:** Rangliste der Gewinner, meistgespielte Spiele und durchsuchbarer Verlauf mit Bewertung und Notiz. Deckt den Wunsch von Lukas nach Statistiken und Rivalitäten ab.
 - **Abgrenzung zum Mindestumfang:** Auswertung der gespeicherten Daten (Aggregation, Balkendiagramme) über das reine Erfassen hinaus.
-- **Umsetzung:** `src/routes/historie/+page.server.js` und `+page.svelte`, Speicherung in `src/routes/spiel/[id]/+page.server.js` (Action `finish`).
-- **Nachweise:** _[Screenshot der Historie-Seite; Codeverweise ergänzen]_
+- **Umsetzung:** Beim Beenden eines Spiels wird eine Runde (Gewinner, Bewertung, Notiz) in der Collection `rounds` gespeichert. Die Historie-Seite liest die letzten Runden, zählt die Siege pro Person (ohne Rücksicht auf Gross- und Kleinschreibung) und die Anzahl Runden pro Spiel. Das Ergebnis wird als Balken dargestellt. Der Verlauf lässt sich live durchsuchen. Die Seite ist nur für angemeldete Benutzer zugänglich.
+- **Nachweise:**
+
+  Codestellen:
+  - Runde speichern: [`src/routes/spiel/[id]/+page.server.js`, Action `finish`](https://github.com/buechno1/GameNight/blob/main/src/routes/spiel/%5Bid%5D/+page.server.js#L58-L88)
+  - Rangliste und Meistgespielt berechnen: [`src/routes/historie/+page.server.js`, Funktion `load`](https://github.com/buechno1/GameNight/blob/main/src/routes/historie/+page.server.js#L5-L41)
+  - Darstellung von Rangliste und Meistgespielt mit Balken: [`src/routes/historie/+page.svelte`](https://github.com/buechno1/GameNight/blob/main/src/routes/historie/+page.svelte#L52-L76)
+  - Live-Suche im Verlauf: [`src/routes/historie/+page.svelte`](https://github.com/buechno1/GameNight/blob/main/src/routes/historie/+page.svelte#L8-L14)
+
+  Screenshots:
+
+  ![Spiel beenden](docs/erweiterung-2-runde-speichern.png)
+
+  Beim Beenden eines Spiels trägt man den Gewinner ein (mit Namensvorschlägen), wählt die Bewertung (Super / Gut / Schlecht) und kann eine Notiz hinzufügen.
+
+  ![Historie und Gewinner](docs/erweiterung-2-historie.png)
+
+  Links die Rangliste mit Balken (Siege pro Person), rechts der durchsuchbare Verlauf der gespielten Runden mit Gewinner, Bewertung und Notiz.
+
+  ![Meistgespielte Spiele](docs/erweiterung-2-historie_2.png)
+
+  Weiter unten die Auswertung «Meistgespielt» mit der Anzahl gespielter Runden pro Spiel und die weiteren Einträge im Verlauf.
 - **Bezug zur Evaluation:** Nein. Abgeleitet aus den Personas und dem Kommentar «Gewinner eintragen».
 
 #### 4.1.3 Automatische Spielbilder und Genre-Illustrationen
 
 - **Beschreibung & Nutzen:** Jedes Spiel zeigt ein Bild. Liegt unter `static/games/<spielname>.png` eine Datei, wird sie automatisch verwendet, sonst eine eigene Genre-Illustration. Das macht die Auswahl anschaulicher und vermeidet Urheberrechtsprobleme.
 - **Abgrenzung zum Mindestumfang:** Visuelle Aufwertung und automatische Zuordnung ohne manuelles Hinterlegen jedes Bildpfads.
-- **Umsetzung:** `src/lib/games.js` (`imageCandidates`, `nextImage`), `static/genres/*.svg`.
-- **Nachweise:** _[Screenshot der Spielkarten; Codeverweise ergänzen]_
+- **Umsetzung:** Aus dem Spieltitel wird eine Liste möglicher Bildadressen erzeugt (Kleinbuchstaben, Leerzeichen als `_` oder `-`, Sonderzeichen entfernt, Umlaute umgeschrieben). Der Browser probiert sie der Reihe nach aus. Findet er keine Datei, greift das `onerror`-Ereignis und die nächste Adresse wird geladen. Zuletzt erscheint die Illustration des Genres.
+- **Nachweise:**
+
+  Codestellen:
+  - Liste möglicher Bildadressen: [`src/lib/games.js`, Funktion `imageCandidates`](https://github.com/buechno1/GameNight/blob/main/src/lib/games.js#L73-L101)
+  - Nächste Adresse bei Fehler laden: [`src/lib/games.js`, Funktion `nextImage`](https://github.com/buechno1/GameNight/blob/main/src/lib/games.js#L103-L114)
+  - Genre-Illustration als Ersatz: [`src/lib/games.js`, Funktion `imageFor`](https://github.com/buechno1/GameNight/blob/main/src/lib/games.js#L60-L71)
+  - Einbindung auf der Spielsuche: [`src/routes/+page.svelte`](https://github.com/buechno1/GameNight/blob/main/src/routes/%2Bpage.svelte#L228-L232)
+  - Einbindung auf der Spielseite: [`src/routes/spiel/[id]/+page.svelte`](https://github.com/buechno1/GameNight/blob/main/src/routes/spiel/%5Bid%5D/%2Bpage.svelte#L45)
+  - Eigene Illustrationen: [`static/genres/`](https://github.com/buechno1/GameNight/tree/main/static/genres)
+
+  Screenshots:
+
+  ![Spielkarten mit Bildern](docs/erweiterung-3-spielkarten.png)
+
+  Spielsuche mit Spielkarten. Jede Karte zeigt ein Bild. Spiele ohne Bilddatei erhalten die Illustration ihres Genres.
+
+  ![Spielseite mit Bild](docs/erweiterung-3-spielkarten_2.png)
+
+  Auf der Spielseite erscheint dasselbe Bild als Kopfbild mit dem Titel. Die Spielerzahl wird bei fester Anzahl als «2 Spieler» angezeigt.
 - **Bezug zur Evaluation:** Nein.
 
+#### 4.1.4 Zufalls-Generator
 
+- **Beschreibung & Nutzen:** Ein Knopf wählt aus den aktuell gefilterten Spielen zufällig eines aus und zeigt es als Vorschlag an. Das bricht die Entscheidungsträgheit, wenn mehrere Spiele passen (Wunsch von Sarah und Erkenntnis aus der Recherche: Mischung aus Filtern und Überraschungsmoment).
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt, Daten aus der Datenbank anzuzeigen, zu erfassen und zu bearbeiten. Der Zufalls-Generator geht darüber hinaus: Er kombiniert die Live-Filter mit einer Zufallsauswahl, zeigt eine kurze Würfel-Animation und bietet direkt «Spiel öffnen», «Nochmal» und «Schliessen».
+- **Umsetzung:** Die Spiele werden im Browser nach Stichwort, Spieleranzahl, maximaler Dauer und Genre gefiltert. Beim Klick auf «Zufalls-Generator» wird aus genau dieser gefilterten Liste während 1,4 Sekunden alle 90 Millisekunden ein anderes Spiel angezeigt (die Animation), danach bleibt das letzte stehen. Gibt es keine Treffer, ist der Knopf deaktiviert. «Nochmal» zieht erneut, «Spiel öffnen» führt direkt zur Spielseite.
+- **Nachweise:**
 
-_[folgt, z. B. weitere Methoden oder Planungsartefakte]_
+  Codestellen:
+  - Live-Filter, aus dem der Zufall zieht: [`src/routes/+page.svelte`, `filtered`](https://github.com/buechno1/GameNight/blob/main/src/routes/%2Bpage.svelte#L34-L45)
+  - Zufallsauswahl mit Animation: [`src/routes/+page.svelte`, Funktion `randomPick`](https://github.com/buechno1/GameNight/blob/main/src/routes/%2Bpage.svelte#L56-L68)
+  - Anzeige des Vorschlags mit den Schaltflächen «Spiel öffnen», «Nochmal», «Schliessen»: [`src/routes/+page.svelte`](https://github.com/buechno1/GameNight/blob/main/src/routes/%2Bpage.svelte#L170-L190)
+  - Drehende Animation: [`src/routes/+page.svelte`, Stil `gn-spin`](https://github.com/buechno1/GameNight/blob/main/src/routes/%2Bpage.svelte#L356-L378)
 
+  Screenshots:
+
+  ![Zufallsvorschlag mit gesetzten Filtern](docs/erweiterung-4-zufall.png)
+
+  Mit gesetzten Filtern (hier: Spieleranzahl und maximale Dauer) schlägt der Zufalls-Generator ein passendes Spiel vor. Darunter stehen «Spiel öffnen», «Nochmal» und «Schliessen».
+- **Bezug zur Evaluation:** Nein. Abgeleitet aus Persona Sarah und den Erkenntnissen der Recherche (Abschnitt 3.1).
 
 
 ## 5. KI-Deklaration
@@ -276,18 +403,18 @@ Im Projekt wurde KI eingesetzt. Die Arbeitsweise ist nachfolgend beschrieben.
 
 ### 5.1 KI-Tools
 
-- **Eingesetzte Tools:** Claude (Anthropic), im Chat mit Dateizugriff und Codeausführung; Modell: Claude Sonnet 5.5 _[Version prüfen und ggf. anpassen]_.
+- **Eingesetzte Tools:** Claude (Anthropic), im Chat mit Dateizugriff und Codeausführung; Modell: Claude Sonnet 5.5
 - **Zweck & Umfang:**
   - **Dokumentation:** Gestaltung und Layout der PDF-Projektdokumentation (Personas, Skizzen, Kommentare, User Journey Map) sowie dieser README aus meinen Unterlagen.
   - **Code:** Erstellung des Grossteils des Quellcodes der App (Seiten, Server-Logik, Anmeldung und Rollen, Hilfsfunktionen, Stile) auf Basis meiner Anforderungen.
   - **Inhalte:** Beschreibungen und Anleitungen der Beispiel-Spiele, Seed-Skript und die Genre-Illustrationen (SVG).
   - **Beratung:** Hilfe beim Projekt-Setup (SvelteKit-Optionen, MongoDB-Anbindung, `.env`, Netlify) und bei Fehlermeldungen.
-- **Eigene Leistung (Abgrenzung):** Ideenfindung, Problemraum, Personas, Skizzen und die Entscheidung für den Ablauf, Einarbeitung der Kommentare, Anforderungen an die App (Rollen, Registrierung, Optik, Bilder, Datenmenge), Einrichtung von Projekt, MongoDB Atlas, GitHub und Netlify, Einfügen und Testen des Codes im Browser, Rückmeldungen und Korrekturwünsche, Bereitstellung der Spielbilder. _[Ergänzen, was du selbst angepasst oder geschrieben hast]_
+- **Eigene Leistung (Abgrenzung):** Ideenfindung, Problemraum, Personas, Skizzen, Mockups und die Entscheidung für den Ablauf, Einarbeitung der Kommentare, Einrichtung von Projekt, MongoDB Atlas, GitHub und Netlify, Einfügen und Testen des Codes im Browser, Rückmeldungen und Korrekturwünsche, Auswahl der 42 Spiele, Prüfung der Anleitungen gegen die Originalregeln, Bereitstellung der Spielbilder, Vorgaben für das Aussehen (dunkles Design, bewegter Hintergrund, Lesbarkeit) und das Verhalten (Gast, Mitglied, Admin)
 
 ### 5.2 Vorgehen mit KI
 
 - **Arbeitsablauf & Aufgabenverteilung:** Ich habe Anforderungen und Unterlagen im Chat bereitgestellt. Die KI erzeugte Code und Dokumente, ich fügte sie ins VS-Code-Projekt ein, testete lokal und auf Netlify und meldete Fehler oder Änderungswünsche mit Screenshots zurück. Es wurde in kleinen Schritten iteriert (Updates mit jeweils wenigen geänderten Dateien). Die KI hatte keinen direkten Zugriff auf mein Repository oder meine Datenbank.
-- **Prompt-Vorgehen & Kontext:** Kontext bestand aus meinen Dokumenten (Ideenfindung, PDF-Vorlagen, Anforderungen), Screenshots von Fehlern und der App sowie kurzen Änderungswünschen. Beispiel: «Ich möchte, dass man ohne Anmeldung nur Spiele suchen kann, aber keine Notizen hinzufügen oder Spiele ändern kann.»
+- **Prompt-Vorgehen & Kontext:** Kontext bestand aus meinen Dokumenten (Ideenfindung, PDF-Vorlagen, Anforderungen, Skizzen, Mockups), Screenshots von Fehlern und der App sowie kurzen Änderungswünschen. Beispiel: «Ich möchte, dass man ohne Anmeldung nur Spiele suchen kann, aber keine Notizen hinzufügen oder Spiele ändern kann.»
 - **Konfiguration & Werkzeuge:** Keine (keine Agenten-Konfiguration oder Kontextdateien im Repository).
 - **Prüfung & Überarbeitung:** Der Code wurde von mir im Browser getestet (Gast, Mitglied, Admin). Fehler (z. B. nicht mehr unterstütztes `$lib`, schlecht lesbarer Text, falsche Darstellung «2–2») wurden gemeldet und korrigiert. Spielregeln und Beschreibungen sind in eigenen Worten formuliert; Ich habe die Anleitungen der Spiele mit den Originalregeln verglichen. Diese stimmen überein, sind jedoch etwas gekürzt da sonst die ganze Seite zu unübersichtlich werden würde. Original-Spielbilder wurden aus Urheberrechtsgründen nicht von der KI erzeugt oder kopiert.
 
