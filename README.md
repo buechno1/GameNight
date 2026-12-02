@@ -187,7 +187,43 @@ Die Durchführung erfolgte phasenbasiert (Understand & Define, Sketch, Decide, P
   | Spiele hinzufügen, bearbeiten, löschen | – | – | ✓ |
   | Historie-Einträge löschen | – | – | ✓ |
 
-- **User Interface Design:** _[wichtige Screens: Screenshots mit kurzen Erläuterungen – folgen]_
+- **User Interface Design:** Die wichtigsten Screens der App entlang des Ablaufs «Spiel finden und spielen». Weitere Ansichten je Rolle (Gast, Mitglied, Admin) sind in Kapitel [4](#4-erweiterungen) zu sehen.
+
+  **Abbildung 7: Spielsuche (Startseite)**
+
+  ![Spielsuche](docs/erweiterung-1-gast.png)
+
+  Oben die Filter (Stichwort, Spieler, max. Minuten, Genre) und der Zufalls-Generator, darunter die passenden Spiele als Karten. Die Trefferliste aktualisiert sich bei jeder Eingabe.
+
+  **Abbildung 8: Zufallsvorschlag**
+
+  ![Zufallsvorschlag](docs/erweiterung-4-zufall.png)
+
+  Der Zufalls-Generator wählt aus den gefilterten Spielen eines aus. Von hier kann man das Spiel direkt öffnen, nochmals würfeln oder den Vorschlag schliessen.
+
+  **Abbildung 9: Spielseite**
+
+  ![Spielseite](docs/erweiterung-3-spielkarten_2.png)
+
+  Bild, Spielerzahl, Dauer, Genre und eine kurze Beschreibung. Oben zeigt eine Schrittanzeige den Ablauf (Spiel wählen → Anleitung & Spiel → Ergebnis). Mit «Spiel starten» erscheint die Anleitung in einfachen Schritten.
+
+  **Abbildung 10: Spiel beenden**
+
+  ![Spiel beenden](docs/erweiterung-2-runde-speichern.png)
+
+  Nach dem Spielen trägt man den Gewinner ein, wählt eine Bewertung (Super / Gut / Schlecht) und kann eine Notiz speichern.
+
+  **Abbildung 11: Historie & Gewinner**
+
+  ![Historie & Gewinner](docs/erweiterung-2-historie.png)
+
+  Links die Rangliste mit den Siegen pro Person, rechts der durchsuchbare Verlauf aller gespielten Runden.
+
+  **Abbildung 12: Anmelden**
+
+  ![Anmelden](docs/erweiterung-1-gast_2.png)
+
+  Einfaches Formular mit Benutzername und Passwort. Wer noch kein Konto hat, kommt über die Navigation zur Registrierung.
 - **Designentscheidungen:**
   - **Dunkles «Glas»-Design** mit Farbverlauf und sanft schwebenden Emoji im Hintergrund: spielerisch, originell und trotzdem gut lesbar.
   - **Live-Filter**: Die Trefferliste reagiert sofort auf jede Eingabe, damit die Auswahl in unter einer Minute gelingt.
