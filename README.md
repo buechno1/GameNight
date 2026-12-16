@@ -26,8 +26,9 @@
     4. [Prototype](#34-prototype)
     5. [Validate](#35-validate)
 4. [Erweiterungen](#4-erweiterungen)
-5. [KI-Deklaration](#5-ki-deklaration)
-6. [Anhang](#6-anhang)
+5. [Projektorganisation](#5-projektorganisation)
+6. [KI-Deklaration](#6-ki-deklaration)
+7. [Anhang](#7-anhang)
 
 ## 1. Ausgangslage
 
@@ -237,7 +238,7 @@ Die Durchführung erfolgte phasenbasiert (Understand & Define, Sketch, Decide, P
 #### 3.4.2. Umsetzung (Technik)
 
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes), JavaScript. Zusätzlich: Bootstrap 5 (UI), MongoDB Atlas mit dem offiziellen `mongodb`-Treiber (Datenbank), `adapter-netlify` (Deployment auf Netlify).
-- **Tooling:** Visual Studio Code, Git und GitHub, MongoDB Compass (Dateneinsicht), Netlify (Hosting). Der Einsatz von KI wird im Kapitel [KI-Deklaration](#5-ki-deklaration) beschrieben.
+- **Tooling:** Visual Studio Code, Git und GitHub, MongoDB Compass (Dateneinsicht), Netlify (Hosting). Der Einsatz von KI wird im Kapitel [KI-Deklaration](#6-ki-deklaration) beschrieben.
 - **Vorgehen bei der Implementierung:**
   1. Projekt mit `sv create` aufgesetzt (ohne Drizzle/Better Auth, da MongoDB statt SQL verwendet wird), GitHub-Repository und Netlify-Deployment eingerichtet.
   2. MongoDB-Atlas-Datenbank erstellt, Verbindung über `DB_URI` (`.env`) getestet.
@@ -245,7 +246,7 @@ Die Durchführung erfolgte phasenbasiert (Understand & Define, Sketch, Decide, P
   4. Rückmeldungen aus dem Testen (z. B. schlecht lesbare Texte, fehlende Bilder, zu kurze Anleitungen, Aufzählungszeichen beim Spielende, «2–2») wurden iterativ eingearbeitet.
   5. Beispieldaten (42 Spiele) über ein Seed-Skript eingespielt, damit die App getestet werden kann.
 
-  Für Details zum Zusammenspiel von eigener Arbeit und KI siehe Kapitel [5](#5-ki-deklaration).
+  Für Details zum Zusammenspiel von eigener Arbeit und KI siehe Kapitel [6](#6-ki-deklaration).
 - **Struktur & Komponenten:** Die App besteht aus fünf Seiten, einer gemeinsamen Hilfsbibliothek und einem Skript für die Beispieldaten.
 
   | Datei / Ordner | Aufgabe |
@@ -472,13 +473,28 @@ Codeverweise beziehen sich auf den Hauptzweig des [Repositories](https://github.
 - **Bezug zur Evaluation:** Nein. Abgeleitet aus Persona Sarah und den Erkenntnissen der Recherche (Abschnitt 3.1).
 
 
-## 5. KI-Deklaration
+## 5. Projektorganisation
+
+- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge).
+
+  | Ordner / Datei | Inhalt |
+  |---|---|
+  | `src/routes/` | Seiten der App (Spielsuche, Spielablauf, Historie, Anmeldung, Registrierung) |
+  | `src/lib/` | Gemeinsame Hilfsfunktionen sowie Datenbankverbindung und Anmeldung (`server/`) |
+  | `static/` | Spielbilder (`games/`) und Genre-Illustrationen (`genres/`) |
+  | `scripts/` | Seed-Skript für die Beispieldaten |
+  | `docs/` | Artefakte der Dokumentation: Skizzen, User Journey Map, Mockup- und App-Screenshots, Unterlagen und Auswertung der Usability-Tests |
+  | `README.md` | Projektdokumentation |
+
+- **Commit-Praxis:** Änderungen wurden in kleinen Schritten mit sprechenden Commit-Nachrichten festgehalten, die beschreiben, was geändert wurde und teilweise auch warum, z. B. «Bildqualität war schlecht -> Bild ersetzt», «Spieleranzahl wenn keine Range korrigiert» oder «Umsetzung Verbesserungen Prio 1 & 2». So lässt sich die Entwicklung von der ersten Version bis zur Überarbeitung nach der Evaluation in der [Commit-Historie](https://github.com/buechno1/GameNight/commits/main) nachvollziehen.
+
+## 6. KI-Deklaration
 
 Im Projekt wurde KI eingesetzt. Die Arbeitsweise ist nachfolgend beschrieben.
 
-### 5.1 KI-Tools
+### 6.1 KI-Tools
 
-- **Eingesetzte Tools:** Claude (Anthropic), im Chat mit Dateizugriff und Codeausführung; Modell: Claude Sonnet 5.5
+- **Eingesetzte Tools:** Claude (Anthropic), im Chat mit Dateizugriff und Codeausführung sowie gegen Ende in der Claude-Desktop-App; Modelle: Claude Sonnet 5.5 und Claude Opus 5.5
 - **Zweck & Umfang:**
   - **Dokumentation:** Gestaltung und Layout der PDF-Projektdokumentation (Personas, Skizzen, Kommentare, User Journey Map) sowie dieser README aus meinen Unterlagen.
   - **Code:** Erstellung des Grossteils des Quellcodes der App (Seiten, Server-Logik, Anmeldung und Rollen, Hilfsfunktionen, Stile) auf Basis meiner Anforderungen.
@@ -486,21 +502,21 @@ Im Projekt wurde KI eingesetzt. Die Arbeitsweise ist nachfolgend beschrieben.
   - **Beratung:** Hilfe beim Projekt-Setup (SvelteKit-Optionen, MongoDB-Anbindung, `.env`, Netlify) und bei Fehlermeldungen.
 - **Eigene Leistung (Abgrenzung):** Ideenfindung, Problemraum, Personas, Skizzen, Mockups und die Entscheidung für den Ablauf, Einarbeitung der Kommentare, Einrichtung von Projekt, MongoDB Atlas, GitHub und Netlify, Einfügen und Testen des Codes im Browser, Rückmeldungen und Korrekturwünsche, Auswahl der 42 Spiele, Prüfung der Anleitungen gegen die Originalregeln, Bereitstellung der Spielbilder, Vorgaben für das Aussehen (dunkles Design, bewegter Hintergrund, Lesbarkeit) und das Verhalten (Gast, Mitglied, Admin)
 
-### 5.2 Vorgehen mit KI
+### 6.2 Vorgehen mit KI
 
-- **Arbeitsablauf & Aufgabenverteilung:** Ich habe Anforderungen und Unterlagen im Chat bereitgestellt. Die KI erzeugte Code und Dokumente, ich fügte sie ins VS-Code-Projekt ein, testete lokal und auf Netlify und meldete Fehler oder Änderungswünsche mit Screenshots zurück. Es wurde in kleinen Schritten iteriert (Updates mit jeweils wenigen geänderten Dateien). Die KI hatte keinen direkten Zugriff auf mein Repository oder meine Datenbank.
+- **Arbeitsablauf & Aufgabenverteilung:** Ich habe Anforderungen und Unterlagen im Chat bereitgestellt. Die KI erzeugte Code und Dokumente, ich fügte sie ins VS-Code-Projekt ein, testete lokal und auf Netlify und meldete Fehler oder Änderungswünsche mit Screenshots zurück. Es wurde in kleinen Schritten iteriert (Updates mit jeweils wenigen geänderten Dateien). Gegen Ende des Projekts habe ich der KI über die Claude-Desktop-App Zugriff auf meinen lokalen Projektordner gegeben. So konnte sie kleinere Anpassungen direkt in den Dateien vornehmen, z. B. die zwei Verbesserungen aus der Evaluation und Ergänzungen im README. Die Änderungen habe ich danach geprüft und selbst committet. Auf die Datenbank hatte die KI keinen Zugriff.
 - **Prompt-Vorgehen & Kontext:** Kontext bestand aus meinen Dokumenten (Ideenfindung, PDF-Vorlagen, Anforderungen, Skizzen, Mockups), Screenshots von Fehlern und der App sowie kurzen Änderungswünschen. Beispiel: «Ich möchte, dass man ohne Anmeldung nur Spiele suchen kann, aber keine Notizen hinzufügen oder Spiele ändern kann.»
-- **Konfiguration & Werkzeuge:** Keine (keine Agenten-Konfiguration oder Kontextdateien im Repository).
+- **Konfiguration & Werkzeuge:** Keine projektspezifische Agenten-Konfiguration und keine Kontextdateien im Repository. Gegen Ende wurde die Claude-Desktop-App mit Zugriff auf den lokalen Projektordner verwendet, zudem die Figma-Anbindung, um das Mockup einzusehen.
 - **Prüfung & Überarbeitung:** Der Code wurde von mir im Browser getestet (Gast, Mitglied, Admin). Fehler (z. B. nicht mehr unterstütztes `$lib`, schlecht lesbarer Text, falsche Darstellung «2–2») wurden gemeldet und korrigiert. Spielregeln und Beschreibungen sind in eigenen Worten formuliert; Ich habe die Anleitungen der Spiele mit den Originalregeln verglichen. Diese stimmen überein, sind jedoch etwas gekürzt da sonst die ganze Seite zu unübersichtlich werden würde. Original-Spielbilder wurden aus Urheberrechtsgründen nicht von der KI erzeugt oder kopiert.
 
-### 5.3 Reflexion
+### 6.3 Reflexion
 
 - **Nutzen:** Die KI hat mir vor allem Zeit gespart. Code, Dokumentationsstruktur, Testunterlagen (Testaufgaben, Protokoll, Feedback Grids) und die Auswertung der Usability-Tests als Issue Map entstanden deutlich schneller, als ich es allein geschafft hätte. Hilfreich war auch, dass die KI den Aufwand von Verbesserungen einschätzen konnte. So habe ich nach dem Test bewusst nur Prio 1 und 2 umgesetzt, weil sie wenig Code betreffen und die Dokumentation konsistent bleibt.
 - **Grenzen:** Die KI kennt meine App und meine Absichten nur so weit, wie ich sie beschreibe. Mehrmals hat sie Annahmen getroffen, die ich korrigieren musste, z. B. «Spieleabend eintragen» statt «Spiel eintragen» oder zu ausführliche und unpassend formulierte Texte. Den Code konnte die KI nicht selbst im Browser testen, und Screenshots aus Figma musste ich selbst exportieren. Die wichtigsten Erkenntnisse kamen nicht von der KI, sondern aus den Usability-Tests: Dass die Spielkarte nicht klickbar ist oder man nach der Anmeldung den Ablauf verliert, hat erst das Verhalten echter Testpersonen gezeigt.
 - **Risiken & Qualitätssicherung:** Das grösste Risiko ist, Code und Texte zu übernehmen, ohne sie zu verstehen oder zu prüfen. Deshalb habe ich alle Änderungen selbst in der App getestet (als Gast, Mitglied und Admin), die Anleitungen mit den Originalregeln verglichen und die Codeverweise in der Dokumentation kontrolliert. Zugangsdaten wie die `.env`-Datei und das Admin-Passwort stehen weder im Repository noch in der Dokumentation. Die Testpersonen sind anonymisiert. Die Verantwortung für das Ergebnis liegt bei mir.
 - **Fazit & Learnings:** KI ist für mich ein starkes Werkzeug zum Umsetzen und Strukturieren, ersetzt aber weder eigenes Testen noch das Feedback echter Nutzender. Beim nächsten Projekt würde ich das Mockup früher erstellen. Hier entstand es erst nach einem grossen Teil der Umsetzung. Zudem würde ich früher mit Testpersonen testen, damit Verbesserungen noch ohne grosse Anpassungen an der Dokumentation umgesetzt werden können.
 
-## 6. Anhang
+## 7. Anhang
 
 **Quellen und Lizenzen**
 
