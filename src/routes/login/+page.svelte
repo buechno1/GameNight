@@ -68,7 +68,7 @@
 			</form>
 
 			<p class="text-center small mt-4 mb-0">
-				Noch kein Konto? <a href="/register">Jetzt registrieren</a>
+				Noch kein Konto? <a href={data.next ? `/register?next=${encodeURIComponent(data.next)}` : '/register'}>Jetzt registrieren</a>
 			</p>
 		</div>
 	</div>

@@ -1,7 +1,7 @@
 <script>
 	import { enhance } from '$app/forms';
 
-	let { form } = $props();
+	let { data, form } = $props();
 	let password = $state('');
 	let confirm = $state('');
 	let showPw = $state(false);
@@ -107,7 +107,7 @@
 			</form>
 
 			<p class="text-center small mt-4 mb-0">
-				Schon ein Konto? <a href="/login">Zur Anmeldung</a>
+				Schon ein Konto? <a href={data.next ? `/login?next=${encodeURIComponent(data.next)}` : '/login'}>Zur Anmeldung</a>
 			</p>
 		</div>
 	</div>

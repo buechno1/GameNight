@@ -11,7 +11,7 @@ function toObjectId(id) {
 	}
 }
 
-export async function load({ params, locals }) {
+export async function load({ params, locals, url }) {
 	const _id = toObjectId(params.id);
 	const game = _id && (await db.collection('games').findOne({ _id }));
 	if (!game) error(404, 'Spiel nicht gefunden');
@@ -51,7 +51,9 @@ export async function load({ params, locals }) {
 			rules: game.rules ?? ''
 		},
 		rounds,
-		players
+		players,
+		// Nach Anmeldung/Registrierung direkt zum Schritt «Ergebnis» (3) zurückkehren
+		step: url.searchParams.get('schritt') === 'ergebnis' ? 3 : 1
 	};
 }
 

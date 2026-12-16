@@ -330,6 +330,11 @@ Die Durchführung erfolgte phasenbasiert (Understand & Define, Sketch, Decide, P
   | 4 – tief | Rangliste nach Spiel filtern | Neue Anforderung (TP1). Ergänzt die Statistik, kein Usability-Problem. |
   | 5 – tief | Bild-Upload per Drag & Drop für Admins | Eigene Idee aus der Pflege der Spiele. Erleichtert die Verwaltung, betrifft normale Nutzende nicht. |
 
+- **Umgesetzte Verbesserungen nach dem Test:** Nach der Evaluation wurden Prio 1 und 2 umgesetzt (nach Commit 04b5708):
+  - **Prio 1 – Rücksprung nach der Anmeldung:** «Anmelden» und «Registrieren» im Schritt «Ergebnis» merken sich das Spiel. Nach der Anmeldung oder Registrierung landet man direkt wieder beim Schritt «Ergebnis» des gleichen Spiels und kann das Resultat sofort speichern. Codestellen: [`src/routes/spiel/[id]/+page.svelte`](https://github.com/buechno1/GameNight/blob/main/src/routes/spiel/%5Bid%5D/%2Bpage.svelte#L121-L122), [`src/routes/spiel/[id]/+page.server.js`](https://github.com/buechno1/GameNight/blob/main/src/routes/spiel/%5Bid%5D/+page.server.js#L54-L56), [`src/routes/register/+page.server.js`](https://github.com/buechno1/GameNight/blob/main/src/routes/register/+page.server.js#L45).
+  - **Prio 2 – Ganze Spielkarte klickbar:** Ein Klick irgendwo auf die Spielkarte öffnet das Spiel (Bootstrap `stretched-link`). Die Schaltflächen «Bearbeiten» und «Löschen» für Admins bleiben separat klickbar. Codestelle: [`src/routes/+page.svelte`](https://github.com/buechno1/GameNight/blob/main/src/routes/%2Bpage.svelte#L265-L268).
+  - **Nicht umgesetzt:** Prio 3 (Bezeichnung «Spiel starten») und Prio 4 (Rangliste nach Spiel filtern) würden das Aussehen der Spielseite bzw. der Historie verändern. Dann müssten alle Screenshots und die betroffenen Beschreibungen in der Dokumentation (Kap. 2, 3.3, 3.4 und 4) neu erstellt werden. Prio 5 (Bild-Upload per Drag & Drop) wäre zu aufwendig: Die App läuft auf Netlify, wo hochgeladene Dateien nicht dauerhaft gespeichert werden können. Dafür bräuchte es einen zusätzlichen Speicherdienst.
+
 ## 4. Erweiterungen
 
 Codeverweise beziehen sich auf den Hauptzweig des [Repositories](https://github.com/buechno1/GameNight). Die Zeilennummern gelten für den Stand dieser Dokumentation.
@@ -346,12 +351,12 @@ Codeverweise beziehen sich auf den Hauptzweig des [Repositories](https://github.
   Codestellen:
   - Sitzung und Benutzer pro Anfrage laden: [`src/hooks.server.js`, Funktion `handle`](https://github.com/buechno1/GameNight/blob/main/src/hooks.server.js#L9-L31)
   - Passwort-Hash, Passwort prüfen, Sitzung anlegen: [`src/lib/server/auth.js`](https://github.com/buechno1/GameNight/blob/main/src/lib/server/auth.js#L9-L44)
-  - Registrierung mit eindeutigem Benutzernamen und Rolle `member`: [`src/routes/register/+page.server.js`](https://github.com/buechno1/GameNight/blob/main/src/routes/register/+page.server.js#L9-L46)
+  - Registrierung mit eindeutigem Benutzernamen und Rolle `member`: [`src/routes/register/+page.server.js`](https://github.com/buechno1/GameNight/blob/main/src/routes/register/+page.server.js#L10-L47)
   - Anmeldung: [`src/routes/login/+page.server.js`](https://github.com/buechno1/GameNight/blob/main/src/routes/login/+page.server.js#L10-L26)
   - Abmeldung: [`src/routes/logout/+server.js`](https://github.com/buechno1/GameNight/blob/main/src/routes/logout/+server.js#L4-L9)
   - Admin-Prüfung für Hinzufügen, Ändern, Löschen von Spielen: [`src/routes/+page.server.js`, `isAdmin` und Actions](https://github.com/buechno1/GameNight/blob/main/src/routes/+page.server.js#L47-L127)
   - Admin-Prüfung für Historie-Einträge löschen: [`src/routes/historie/+page.server.js`, Action `deleteRound`](https://github.com/buechno1/GameNight/blob/main/src/routes/historie/+page.server.js#L44-L57)
-  - Nur Mitglieder dürfen Runden speichern: [`src/routes/spiel/[id]/+page.server.js`, Action `finish`](https://github.com/buechno1/GameNight/blob/main/src/routes/spiel/%5Bid%5D/+page.server.js#L58-L88)
+  - Nur Mitglieder dürfen Runden speichern: [`src/routes/spiel/[id]/+page.server.js`, Action `finish`](https://github.com/buechno1/GameNight/blob/main/src/routes/spiel/%5Bid%5D/+page.server.js#L60-L90)
 
   Screenshots:
 
@@ -400,7 +405,7 @@ Codeverweise beziehen sich auf den Hauptzweig des [Repositories](https://github.
 - **Nachweise:**
 
   Codestellen:
-  - Runde speichern: [`src/routes/spiel/[id]/+page.server.js`, Action `finish`](https://github.com/buechno1/GameNight/blob/main/src/routes/spiel/%5Bid%5D/+page.server.js#L58-L88)
+  - Runde speichern: [`src/routes/spiel/[id]/+page.server.js`, Action `finish`](https://github.com/buechno1/GameNight/blob/main/src/routes/spiel/%5Bid%5D/+page.server.js#L60-L90)
   - Rangliste und Meistgespielt berechnen: [`src/routes/historie/+page.server.js`, Funktion `load`](https://github.com/buechno1/GameNight/blob/main/src/routes/historie/+page.server.js#L5-L41)
   - Darstellung von Rangliste und Meistgespielt mit Balken: [`src/routes/historie/+page.svelte`](https://github.com/buechno1/GameNight/blob/main/src/routes/historie/+page.svelte#L52-L76)
   - Live-Suche im Verlauf: [`src/routes/historie/+page.svelte`](https://github.com/buechno1/GameNight/blob/main/src/routes/historie/+page.svelte#L8-L14)

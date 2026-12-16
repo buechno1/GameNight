@@ -223,7 +223,7 @@
 		{#each filtered as g (g.id)}
 			{@const rating = ratingFromAvg(g.avg)}
 			<div class="col">
-				<article class="glass gn-card h-100 overflow-hidden d-flex flex-column" style="--hue:{hueFor(g.genre || g.title)}">
+				<article class="glass gn-card position-relative h-100 overflow-hidden d-flex flex-column" style="--hue:{hueFor(g.genre || g.title)}">
 					<div class="gn-banner">
 						<img
 							src={imageCandidates(g)[0]}
@@ -262,10 +262,10 @@
 								{/if}
 							</div>
 							<div class="d-flex flex-wrap gap-2 pt-1">
-								<a class="btn btn-warning btn-sm fw-semibold" href="/spiel/{g.id}">Spiel öffnen</a>
+								<a class="btn btn-warning btn-sm fw-semibold stretched-link" href="/spiel/{g.id}">Spiel öffnen</a>
 								{#if isAdmin}
-									<button class="btn btn-outline-light btn-sm" type="button" onclick={() => (editId = g.id)}>✏️ Bearbeiten</button>
-									<form
+									<button class="btn btn-outline-light btn-sm position-relative z-2" type="button" onclick={() => (editId = g.id)}>✏️ Bearbeiten</button>
+									<form class="position-relative z-2"
 										method="POST"
 										action="?/delete"
 										use:enhance={({ cancel }) => {

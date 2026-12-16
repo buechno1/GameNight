@@ -4,7 +4,7 @@ import { verifyPassword, createSession, safeNext } from '#lib/server/auth.js';
 
 export function load({ locals, url }) {
 	if (locals.user) redirect(303, '/');
-	return { needLogin: url.searchParams.has('next') };
+	return { needLogin: url.searchParams.has('next'), next: url.searchParams.get('next') ?? '' };
 }
 
 export const actions = {

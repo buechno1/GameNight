@@ -1,13 +1,14 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { db } from '#lib/server/db.js';
-import { hashPassword, createSession } from '#lib/server/auth.js';
+import { hashPassword, createSession, safeNext } from '#lib/server/auth.js';
 
-export function load({ locals }) {
+export function load({ locals, url }) {
 	if (locals.user) redirect(303, '/');
+	return { next: url.searchParams.get('next') ?? '' };
 }
 
 export const actions = {
-	default: async ({ request, cookies }) => {
+	default: async ({ request, cookies, url }) => {
 		const data = await request.formData();
 		const username = String(data.get('username') ?? '').trim();
 		const password = String(data.get('password') ?? '');
@@ -41,6 +42,6 @@ export const actions = {
 		});
 
 		await createSession(cookies, result.insertedId);
-		redirect(303, '/');
+		redirect(303, safeNext(url.searchParams.get('next')));
 	}
 };

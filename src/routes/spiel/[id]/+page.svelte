@@ -13,7 +13,7 @@
 	let { data, form } = $props();
 
 	// 1 = Übersicht, 2 = Anleitung & Spiel läuft, 3 = Ergebnis eintragen, 4 = gespeichert
-	let step = $state(1);
+	let step = $state(data.step);
 	let rating = $state('');
 	let busy = $state(false);
 
@@ -118,8 +118,8 @@
 						Um Gewinner, Bewertung und Notiz zu speichern, brauchst du ein Konto.
 					</div>
 					<div class="d-flex gap-2 flex-wrap">
-						<a class="btn btn-warning fw-semibold" href="/login?next=/spiel/{g.id}">Anmelden</a>
-						<a class="btn btn-outline-light" href="/register">Registrieren</a>
+						<a class="btn btn-warning fw-semibold" href="/login?next={encodeURIComponent(`/spiel/${g.id}?schritt=ergebnis`)}">Anmelden</a>
+						<a class="btn btn-outline-light" href="/register?next={encodeURIComponent(`/spiel/${g.id}?schritt=ergebnis`)}">Registrieren</a>
 						<button class="btn btn-outline-light" type="button" onclick={() => (step = 2)}>← Zurück</button>
 					</div>
 				{:else}
