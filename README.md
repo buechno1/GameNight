@@ -495,7 +495,10 @@ Im Projekt wurde KI eingesetzt. Die Arbeitsweise ist nachfolgend beschrieben.
 
 ### 5.3 Reflexion
 
-_[Nutzen, Grenzen, Risiken/Qualitätssicherung – folgt]_
+- **Nutzen:** Die KI hat mir vor allem Zeit gespart. Code, Dokumentationsstruktur, Testunterlagen (Testaufgaben, Protokoll, Feedback Grids) und die Auswertung der Usability-Tests als Issue Map entstanden deutlich schneller, als ich es allein geschafft hätte. Hilfreich war auch, dass die KI den Aufwand von Verbesserungen einschätzen konnte. So habe ich nach dem Test bewusst nur Prio 1 und 2 umgesetzt, weil sie wenig Code betreffen und die Dokumentation konsistent bleibt.
+- **Grenzen:** Die KI kennt meine App und meine Absichten nur so weit, wie ich sie beschreibe. Mehrmals hat sie Annahmen getroffen, die ich korrigieren musste, z. B. «Spieleabend eintragen» statt «Spiel eintragen» oder zu ausführliche und unpassend formulierte Texte. Den Code konnte die KI nicht selbst im Browser testen, und Screenshots aus Figma musste ich selbst exportieren. Die wichtigsten Erkenntnisse kamen nicht von der KI, sondern aus den Usability-Tests: Dass die Spielkarte nicht klickbar ist oder man nach der Anmeldung den Ablauf verliert, hat erst das Verhalten echter Testpersonen gezeigt.
+- **Risiken & Qualitätssicherung:** Das grösste Risiko ist, Code und Texte zu übernehmen, ohne sie zu verstehen oder zu prüfen. Deshalb habe ich alle Änderungen selbst in der App getestet (als Gast, Mitglied und Admin), die Anleitungen mit den Originalregeln verglichen und die Codeverweise in der Dokumentation kontrolliert. Zugangsdaten wie die `.env`-Datei und das Admin-Passwort stehen weder im Repository noch in der Dokumentation. Die Testpersonen sind anonymisiert. Die Verantwortung für das Ergebnis liegt bei mir.
+- **Fazit & Learnings:** KI ist für mich ein starkes Werkzeug zum Umsetzen und Strukturieren, ersetzt aber weder eigenes Testen noch das Feedback echter Nutzender. Beim nächsten Projekt würde ich das Mockup früher erstellen. Hier entstand es erst nach einem grossen Teil der Umsetzung. Zudem würde ich früher mit Testpersonen testen, damit Verbesserungen noch ohne grosse Anpassungen an der Dokumentation umgesetzt werden können.
 
 ## 6. Anhang
 
