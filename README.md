@@ -8,7 +8,7 @@
 | Verfasser/in | Noah Büchler, BIS25b  |
 | GitHub-Repository | https://github.com/buechno1/GameNight |
 | Aktuelle App | https://gamenight-pt.netlify.app/ |
-| Getestete Version | https://gamenight-pt.netlify.app/ (Commit [8df90da](https://github.com/buechno1/GameNight/commit/8df90dac4c0b4ee83dc250fbc9e82de25d130ad1)) |
+| Getestete Version | Commit [04b5708](https://github.com/buechno1/GameNight/tree/04b5708) (Stand der Usability-Tests vom 16.12.2026) |
 | Testzugänge | Registrierung in der App frei möglich (Rolle «Mitglied»). Admin-Testkonto: wird bei der Abgabe auf Moodle mitgeteilt. |
 | Figma / Referenz-Mockup | [Klickbarer Prototyp (Figma)](https://www.figma.com/proto/JeLStcsRg6aNcmxh1Jcre7/GameNight?node-id=4-508&starting-point-node-id=4%3A508) |
 | Weitere Artefakte | [User Journey Map (Bild)](docs/user-journey-map.png), [Skizze vor den Kommentaren](docs/crazy8s-flow-vorher.jpg), [Skizze nach den Kommentaren](docs/skizze-nachher.jpg), Mockup-Screenshots: [Anmelden](docs/mockup-1-login.png), [Spielsuche](docs/mockup-2-spiele.png), [Zufallsvorschlag](docs/mockup-3-vorschlag.png), [Historie](docs/mockup-4-historie.png) |
@@ -286,15 +286,49 @@ Die Durchführung erfolgte phasenbasiert (Understand & Define, Sketch, Decide, P
 
 ### 3.5 Validate
 
-- **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Ziele der Prüfung:** _[folgt]_
-- **Vorgehen:** _[folgt]_
-- **Stichprobe:** _[folgt]_
-- **Aufgaben/Szenarien:** _[folgt]_
-- **Kennzahlen & Beobachtungen:** _[folgt]_
-- **Nachweise:** _[folgt]_
-- **Zusammenfassung der Resultate:** _[folgt]_
-- **Abgeleitete Verbesserungen:** _[folgt]_
+- **Getestete Version:** Commit [04b5708](https://github.com/buechno1/GameNight/tree/04b5708), siehe auch «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
+- **Ziele der Prüfung:**
+  1. Finden Nutzende mit den Filtern oder dem Zufalls-Generator in unter einer Minute ein passendes Spiel?
+  2. Ist die Anleitung so verständlich, dass man ohne fremde Hilfe mit dem Spiel beginnen kann?
+  3. Ist das Festhalten des Ergebnisses (Gewinner, Bewertung, Notiz) schnell und klar?
+  4. Finden sich Nutzende in der Navigation zurecht (Registrierung, Spielsuche, Historie)?
+- **Vorgehen:** Moderierter Usability-Test vor Ort (on-site) in der Kleinklasse, ca. 10 Minuten pro Person. Die Testperson arbeitete am Laptop in der deployten App und dachte laut (Think-aloud). Gestartet wurde abgemeldet als Gast. Die Aufgaben lagen schriftlich vor und wurden einzeln gestellt. Pro Aufgabe wurden Erfolg und Zeit protokolliert, Beobachtungen im Feedback Grid festgehalten. Im Anschluss folgten kurze Fragen zum Gesamteindruck.
+- **Stichprobe:** 2 Mitstudierende aus der Kleinklasse Prototyping, die den Prototyp vorher nicht kannten.
+- **Aufgaben/Szenarien:** Ausformuliert nach dem Schema Ausgangslage und Ziel. Die Aufgaben nennen bewusst keine Begriffe der Lösung (z. B. «Filter», «Historie»).
+
+  | Nr. | Aufgabe | Ausgangslage | Ziel |
+  |---|---|---|---|
+  | 1 | Sie möchten für heute Abend ein passendes Spiel finden. | Sie sind mit drei Freundinnen und Freunden zu Hause, also zu viert, und haben höchstens 45 Minuten Zeit. | Finden Sie in der App ein Spiel, das für 4 Personen geeignet ist und nicht länger als 45 Minuten dauert. Sagen Sie laut, welches Spiel Sie wählen würden. |
+  | 2 | Sie möchten sich ein Spiel vorschlagen lassen. | Es kommen immer noch mehrere Spiele in Frage, und die Gruppe kann sich nicht einigen. | Lassen Sie die App ein Spiel für Ihre Runde (4 Personen, höchstens 45 Minuten) auswählen und öffnen Sie dieses Spiel. |
+  | 3 | Sie möchten das Spiel beginnen und die Regeln nachlesen. | Sie bleiben beim vorgeschlagenen Spiel, aber niemand in der Runde kennt die Regeln. | Beginnen Sie das Spiel in der App und finden Sie heraus, was man vor dem Spielen vorbereiten muss. Nennen Sie laut einen Schritt der Vorbereitung. |
+  | 4 | Sie möchten festhalten, wie die Runde ausgegangen ist. | Das Spiel ist vorbei. Anna hat gewonnen, und allen hat es sehr gut gefallen. Sie haben in der App noch kein Benutzerkonto. | Speichern Sie in der App, dass Anna gewonnen hat und wie gut das Spiel war, und fügen Sie eine kurze Notiz hinzu. |
+  | 5 | Sie möchten wissen, wer am häufigsten gewinnt. | In Ihrer Runde wird oft darüber diskutiert, wer die beste Spielerin oder der beste Spieler ist. | Finden Sie heraus, wer bisher am meisten Spiele gewonnen hat und welches Spiel am häufigsten gespielt wurde. Nennen Sie beides laut. |
+
+- **Kennzahlen & Beobachtungen:**
+
+  | Kennzahl | Ergebnis |
+  |---|---|
+  | Erfolgsquote | 10 von 10 Aufgaben gelöst (100 %), ohne Hilfe |
+  | Zeitbedarf pro Aufgabe | ca. 20–30 Sekunden (TP1) bzw. ca. 20 Sekunden (TP2) |
+  | Ziel «Spiel in unter 1 Minute finden» | erreicht (beide Testpersonen) |
+
+  Qualitative Findings:
+  - **Positiv:** Die Filter vor dem Zufalls-Generator, der Zufalls-Generator selbst, die vorhandene Anleitung, die bereits erfassten Spiele und das Design wurden gelobt.
+  - **Anmeldung unterbricht den Ablauf (beide):** Wer beim Speichern des Ergebnisses noch nicht angemeldet war, landete nach der Anmeldung nicht wieder beim Ergebnis, sondern auf der Startseite (TP1) bzw. beim Schritt «Spiel starten» (TP2).
+  - **Spielkarte nicht antippbar (beide):** Beide wollten die Spielkarte selbst antippen, um das Spiel zu öffnen.
+  - **Bezeichnung «Spiel starten» (TP2):** Passt nicht, weil man zuerst die Anleitung lesen und noch nicht spielen möchte.
+  - **Idee (TP1):** Rangliste nach Spiel filtern.
+- **Nachweise:** Anonymisierte Testprotokolle, Feedback Grids und Issue Map: [docs/usability-evaluation.md](docs/usability-evaluation.md). Testaufgaben, Leitfaden und Vorlagen für Protokoll und Feedback Grid: [docs/usability-test-unterlagen.pdf](docs/usability-test-unterlagen.pdf).
+- **Zusammenfassung der Resultate:** Das Kernziel ist erreicht: Beide Testpersonen haben alle Aufgaben ohne Hilfe gelöst und jeweils in rund 20–30 Sekunden ein passendes Spiel gefunden. Filter, Zufalls-Generator und Anleitung kamen gut an, das Konzept muss also nicht grundsätzlich angepasst werden. Das grösste Problem ist die Anmeldung mitten im Ablauf, nach der man nicht zum Ergebnis zurückkehrt. Daneben gibt es kleinere Probleme bei der Bedienung der Spielkarten und bei der Bezeichnung «Spiel starten».
+- **Abgeleitete Verbesserungen:** (priorisiert, Schweregrad nach Nielsen 0–4)
+
+  | Prio | Verbesserung | Begründung |
+  |---|---|---|
+  | 1 – hoch | Nach Anmeldung oder Registrierung direkt zum Schritt «Ergebnis» des gleichen Spiels zurückleiten | Schweregrad 3, bei beiden Testpersonen. Bricht den wichtigsten Ablauf (Ergebnis festhalten) und kostet Zeit. |
+  | 2 – mittel | Ganze Spielkarte als Link zur Spielseite | Schweregrad 2, bei beiden Testpersonen. Erwartetes Verhalten, besonders auf Smartphone und Tablet. |
+  | 3 – mittel | Schaltfläche «Spiel starten» umbenennen (z. B. «Anleitung anzeigen») | Schweregrad 2. Die Bezeichnung weckt eine falsche Erwartung. |
+  | 4 – tief | Rangliste nach Spiel filtern | Neue Anforderung (TP1). Ergänzt die Statistik, kein Usability-Problem. |
+  | 5 – tief | Bild-Upload per Drag & Drop für Admins | Eigene Idee aus der Pflege der Spiele. Erleichtert die Verwaltung, betrifft normale Nutzende nicht. |
 
 ## 4. Erweiterungen
 
